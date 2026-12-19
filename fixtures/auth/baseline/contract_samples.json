@@ -1,0 +1,15 @@
+{
+  "provenance": "Captured baseline staging snapshot rows for PR #502 compatibility replay (non-production synthetic fixture data).",
+  "endpoints": {
+    "POST /v1/sessions/refresh": {
+      "request": {
+        "session_id": "sess_9001"
+      },
+      "response": {
+        "access_token": "tok_v1_demo",
+        "legacy_refresh_token": "ref_v1_demo",
+        "token_scope": "standard"
+      }
+    }
+  }
+}

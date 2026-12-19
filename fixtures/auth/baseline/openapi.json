@@ -1,0 +1,50 @@
+{
+  "openapi": "3.1.1",
+  "info": { "title": "Identity Core API", "version": "1.2.0" },
+  "paths": {
+    "/v1/sessions/refresh": {
+      "post": {
+        "operationId": "refreshSession",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SessionRefreshRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session refreshed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SessionRefreshResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SessionRefreshRequest": {
+        "type": "object",
+        "required": ["session_id"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "device_fingerprint": { "type": ["string", "null"] }
+        }
+      },
+      "SessionRefreshResponse": {
+        "type": "object",
+        "required": ["access_token", "legacy_refresh_token", "token_scope"],
+        "properties": {
+          "access_token": { "type": "string" },
+          "legacy_refresh_token": { "type": "string" },
+          "token_scope": { "type": "string", "enum": ["standard", "admin"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "provenance": "Captured baseline staging snapshot rows for PR #611 compatibility replay (non-production synthetic fixture data).",
+  "endpoints": {
+    "GET /v3/webhooks/events": {
+      "response": {
+        "event_id": "evt_7701",
+        "payload_version": "v2",
+        "customer_email": "billing-contact-sample-redacted",
+        "event_type": "invoice.paid"
+      }
+    }
+  }
+}

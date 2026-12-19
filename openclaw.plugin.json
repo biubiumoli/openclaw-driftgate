@@ -1,0 +1,54 @@
+{
+  "id": "driftgate",
+  "name": "DriftGate",
+  "description": "Cross-layer SQL and OpenAPI contract blast-radius analysis, Expand-Contract planning, and pre-execution release policy gates.",
+  "version": "0.1.0",
+  "categories": [
+    "developer-tools"
+  ],
+  "activation": {
+    "onStartup": true
+  },
+  "skills": [
+    "./skills"
+  ],
+  "contracts": {
+    "tools": [
+      "driftgate_scan_diff",
+      "driftgate_blast_radius",
+      "driftgate_plan_expand_contract",
+      "driftgate_sign_release_gate"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "workspaceRoot": {
+        "type": "string",
+        "description": "Root workspace directory analyzed by DriftGate tools and policy hooks."
+      },
+      "trustedKeyPath": {
+        "type": "string",
+        "description": "Path to JSON file containing external trusted Ed25519 issuer public JWKs (required for staging/production)."
+      },
+      "signingKeyPath": {
+        "type": "string",
+        "description": "Optional path to local operator Ed25519 private JWK file whose public key exists in trustedKeyPath."
+      },
+      "ledgerPath": {
+        "type": "string",
+        "description": "Optional JSONL audit ledger path for persistent hash-chained hook evaluations."
+      },
+      "environment": {
+        "type": "string",
+        "enum": [
+          "sandbox",
+          "staging",
+          "production"
+        ],
+        "description": "Target environment bound into release readiness receipts."
+      }
+    },
+    "additionalProperties": false
+  }
+}

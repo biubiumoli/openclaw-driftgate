@@ -1,0 +1,36 @@
+openapi: 3.0.4
+info:
+  title: Events Gateway Webhook API
+  version: 2.4.0
+paths:
+  /v3/webhooks/events:
+    get:
+      operationId: listWebhookEvents
+      responses:
+        '200':
+          description: Webhook event envelope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEvent'
+components:
+  schemas:
+    WebhookEvent:
+      type: object
+      required:
+        - event_id
+        - payload_version
+        - customer_email
+        - event_type
+      properties:
+        event_id:
+          type: string
+        payload_version:
+          type: string
+        customer_email:
+          type: string
+        event_type:
+          type: string
+          enum:
+            - invoice.paid
+            - invoice.failed

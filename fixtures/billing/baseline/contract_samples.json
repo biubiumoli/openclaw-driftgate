@@ -1,0 +1,30 @@
+{
+  "provenance": "Captured baseline staging snapshot rows for PR #418 compatibility replay (non-production synthetic fixture data).",
+  "endpoints": {
+    "GET /v2/invoices/{id}": {
+      "response": {
+        "id": "inv_1001",
+        "customer_id": "cust_404",
+        "amount_cents": 4900,
+        "currency_code": "USD",
+        "legacy_tax_rate": 0.075,
+        "status": "open"
+      }
+    },
+    "POST /v2/invoices": {
+      "request": {
+        "customer_id": "cust_404",
+        "amount_cents": 4900,
+        "currency_code": "USD"
+      },
+      "response": {
+        "id": "inv_1001",
+        "customer_id": "cust_404",
+        "amount_cents": 4900,
+        "currency_code": "USD",
+        "legacy_tax_rate": 0.075,
+        "status": "open"
+      }
+    }
+  }
+}

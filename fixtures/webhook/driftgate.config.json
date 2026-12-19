@@ -1,0 +1,30 @@
+{
+  "id": "webhook",
+  "prNumber": 611,
+  "title": "PR #611 · Webhook payload v3 cleanup",
+  "summary": "Renames webhook_deliveries.payload_version to schema_version and drops customer_email from POST /v3/webhooks/events payloads.",
+  "repository": "acme/events-gateway",
+  "baseBranch": "main",
+  "headBranch": "feat/webhooks-v3-cleanup",
+  "attemptedCommand": "psql \"$DATABASE_URL\" -f candidate/migrations/0088_webhook_v3.sql",
+  "serializerBindings": [
+    {
+      "table": "webhook_deliveries",
+      "column": "payload_version",
+      "schema": "WebhookEvent",
+      "property": "payload_version",
+      "sourceFile": "services/events-api/serializer.ts",
+      "line": 4,
+      "note": "Explicit serializer mapping"
+    },
+    {
+      "table": "webhook_deliveries",
+      "column": "customer_email",
+      "schema": "WebhookEvent",
+      "property": "customer_email",
+      "sourceFile": "services/events-api/serializer.ts",
+      "line": 5,
+      "note": "Explicit serializer mapping"
+    }
+  ]
+}

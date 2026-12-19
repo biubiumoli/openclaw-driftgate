@@ -1,0 +1,30 @@
+{
+  "id": "auth",
+  "prNumber": 502,
+  "title": "PR #502 · Auth session token rotation v2",
+  "summary": "Drops user_sessions.legacy_refresh_token, narrows token_scope enum, and makes device_fingerprint mandatory on POST /v1/sessions/refresh.",
+  "repository": "acme/identity-core",
+  "baseBranch": "main",
+  "headBranch": "feat/auth-token-rotation",
+  "attemptedCommand": "psql \"$DATABASE_URL\" -f candidate/migrations/0019_drop_legacy_tokens.sql",
+  "serializerBindings": [
+    {
+      "table": "user_sessions",
+      "column": "legacy_refresh_token",
+      "schema": "SessionRefreshResponse",
+      "property": "legacy_refresh_token",
+      "sourceFile": "services/auth-api/serializer.ts",
+      "line": 2,
+      "note": "Verified serializer destructuring line"
+    },
+    {
+      "table": "user_sessions",
+      "column": "device_fingerprint",
+      "schema": "SessionRefreshRequest",
+      "property": "device_fingerprint",
+      "sourceFile": "services/auth-api/serializer.ts",
+      "line": 6,
+      "note": "Verified serializer destructuring line"
+    }
+  ]
+}

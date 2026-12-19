@@ -1,0 +1,35 @@
+{
+  "name": "openclaw-driftgate",
+  "version": "0.1.0",
+  "description": "OpenClaw catches breaking SQL and OpenAPI contract drift before execution, maps affected consumers, and prepares verifiable Expand-Contract rollout plans.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "driftgate": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/plugin.mjs",
+    "./core": "./src/core/index.mjs"
+  },
+  "scripts": {
+    "start": "node ./src/cli.mjs serve",
+    "audit:billing": "node ./src/cli.mjs audit ./fixtures/billing",
+    "test": "node --test ./test/core-parsers.test.mjs ./test/policy-hooks.test.mjs ./test/receipt.test.mjs ./test/state-async.test.mjs",
+    "test:all": "node --test ./test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "openclaw": "2026.12.14"
+  },
+  "openclaw": {
+    "extensions": [
+      "./src/plugin.mjs"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.14",
+      "minGatewayVersion": "2026.12.14"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+openapi: 3.0.4
+info:
+  title: Billing Platform API
+  version: 2.1.0
+paths:
+  /v2/invoices:
+    post:
+      operationId: createInvoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInvoiceRequest'
+      responses:
+        '201':
+          description: Invoice created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+  /v2/invoices/{id}:
+    get:
+      operationId: getInvoice
+      responses:
+        '200':
+          description: Invoice details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+components:
+  schemas:
+    CreateInvoiceRequest:
+      type: object
+      required:
+        - customer_id
+        - amount_cents
+        - currency
+        - tax_jurisdiction
+      properties:
+        customer_id:
+          type: string
+        amount_cents:
+          type: number
+        currency:
+          type: string
+        tax_jurisdiction:
+          type: string
+    Invoice:
+      type: object
+      required:
+        - id
+        - customer_id
+        - amount_cents
+        - currency
+        - status
+      properties:
+        id:
+          type: string
+        customer_id:
+          type: string
+        amount_cents:
+          type: number
+        currency:
+          type: string
+        status:
+          type: string
+          enum:
+            - open
+            - paid
+            - void
+            - disputed

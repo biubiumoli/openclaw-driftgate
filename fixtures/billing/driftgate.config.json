@@ -1,0 +1,48 @@
+{
+  "id": "billing",
+  "prNumber": 418,
+  "title": "PR #418 · Billing v2 currency & tax refactor",
+  "summary": "Drops invoices.legacy_tax_rate, renames currency_code to currency, narrows amount_cents precision, and adds NOT NULL tax_jurisdiction without a default.",
+  "repository": "acme/billing-platform",
+  "baseBranch": "main",
+  "headBranch": "feat/billing-v2-currency-tax",
+  "attemptedCommand": "psql \"$DATABASE_URL\" -f candidate/migrations/0042_billing_v2.sql",
+  "serializerBindings": [
+    {
+      "table": "invoices",
+      "column": "currency_code",
+      "schema": "Invoice",
+      "property": "currency_code",
+      "sourceFile": "services/billing-api/serializer.ts",
+      "line": 14,
+      "note": "Explicit serializer mapping"
+    },
+    {
+      "table": "invoices",
+      "column": "legacy_tax_rate",
+      "schema": "Invoice",
+      "property": "legacy_tax_rate",
+      "sourceFile": "services/billing-api/serializer.ts",
+      "line": 18,
+      "note": "Explicit serializer mapping"
+    },
+    {
+      "table": "invoices",
+      "column": "amount_cents",
+      "schema": "Invoice",
+      "property": "amount_cents",
+      "sourceFile": "services/billing-api/serializer.ts",
+      "line": 16,
+      "note": "Explicit serializer mapping"
+    },
+    {
+      "table": "invoices",
+      "column": "tax_jurisdiction",
+      "schema": "CreateInvoiceRequest",
+      "property": "tax_jurisdiction",
+      "sourceFile": "services/billing-api/serializer.ts",
+      "line": 27,
+      "note": "Explicit serializer mapping"
+    }
+  ]
+}
